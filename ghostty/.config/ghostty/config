@@ -1,6 +1,6 @@
-theme = Gruvbox Dark Hard
-font-size = 15
-font-family = JetBrainsMono Nerd Font Bold
+theme = cendre
+font-size = 16
+font-family = "Iosevka Slab Extended"
 shell-integration-features = no-cursor
 maximize = false
 adjust-cell-height = 40%
@@ -17,9 +17,11 @@ font-feature= liga
 font-feature= ss01
 background-opacity = 1
 confirm-close-surface = false
-resize-overlay = never
 clipboard-read = "allow"
 clipboard-paste-protection = false
 clipboard-trim-trailing-spaces =true
 mouse-scroll-multiplier = 0.6
 keybind=ctrl+s>r=reload_config
+
+# Send Option as Alt/Meta so Neovim gets <M-...> keys (mini.move, window resize)
+macos-option-as-alt = left

@@ -1,6 +1,6 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-palette = 'tokyonight'
+palette = 'cendre'
 
 # Left side prompt
 format = """
@@ -24,6 +24,7 @@ $haskell\
 $python\
 $docker_context\
 $package\
+$time\
 $line_break\
 $character\
 """
@@ -31,11 +32,25 @@ $character\
 # Right side prompt 
 right_format = """
 $jobs\
-${custom.home}\
 $cmd_duration\
 """
 
+[palettes.cendre]
+# cendre: one accent (ember) for where you are, calm identity, warm git
+color_fg0 = '#e6d5c2'    # fg
+color_bg1 = '#171311'    # bg
+color_bg3 = '#2f1e17'    # selection
+color_muted = '#73665b'  # comment -> at / in / on / took
+color_orange = '#ea9875' # ember   -> directory, prompt arrow
+color_yellow = '#fcba81' # brass   -> username
+color_blue = '#a09384'   # ash     -> hostname, python
+color_red = '#d1766e'    # cinder  -> git branch, deleted lines, error arrow
+color_purple = '#f4a21c' # amber   -> git status
+color_green = '#99af6b'  # sap     -> added lines, node
+color_aqua = '#4e89a2'   # frost   -> spare
+
 [palettes.tokyonight]
+color_muted = '#565f89'
 color_fg0 = '#c0caf5'    # Soft Blue-White
 color_bg1 = '#1a1b26'    # Deep Night Background
 color_bg3 = '#292e42'    # Storm Blue Accent
@@ -48,6 +63,7 @@ color_red = '#f7768e'    # Candy Red
 color_yellow = '#e0af68' # Soft Gold
 
 [palettes.catppuccin-dark]
+color_muted = '#6c7086'
 color_fg0 = '#cdd6f4'
 color_bg1 = '#1e1e2e'
 color_bg3 = '#313244'
@@ -60,6 +76,7 @@ color_red = '#f38ba8'
 color_yellow = '#f9e2af'
 
 [palettes.gruvbox-dark]
+color_muted = '#928374'
 color_fg0 = '#fbf1c7'
 color_bg1 = '#3c3836'
 color_bg3 = '#665c54'
@@ -72,6 +89,7 @@ color_red = '#fb4934'
 color_yellow = '#fabd2f'
 
 [palettes.default]
+color_muted = '#666666'
 color_fg0 = '#bbbbbb'
 color_bg1 = '#222222'
 color_bg3 = '#444444'
@@ -103,18 +121,18 @@ disabled = false
 
 [username]
 show_always = true
-style_user = "fg:color_purple" # Signature Tokyo Night Purple
+style_user = "fg:color_yellow" # Signature Tokyo Night Purple
 style_root = "fg:color_red"
 format = '[$user]($style)'
 
 [hostname]
 ssh_only = false
-style = "fg:color_blue" # Neon Blue
-format = '[ at ](fg:color_fg0)[$hostname]($style)'
+style = "fg:color_fg0" # Neon Blue
+format = '[ at ](fg:color_muted)[$hostname]($style)'
 
 [directory]
-style = "fg:color_aqua" # Cyan accent
-format = '[ in ](fg:color_fg0)[$path]($style)'
+style = "fg:color_orange" # Cyan accent
+format = '[ in ](fg:color_muted)[$path]($style)'
 read_only = " 󰌾"
 truncation_length = 3
 truncation_symbol = ""
@@ -122,10 +140,10 @@ truncation_symbol = ""
 [git_branch]
 symbol = "󰘬 "
 style = "fg:color_green"
-format = '[ on ](fg:color_fg0)[$symbol$branch ]($style)'
+format = '[ on ](fg:color_muted)[$symbol$branch ]($style)'
 
 [git_status]
-style = "fg:color_red"
+style = "fg:color_purple"
 format = '[$all_status $ahead_behind]($style)'
 conflicted = "="
 ahead = "⇡"
@@ -145,8 +163,8 @@ style = "fg:color_red"
 
 [git_metrics]
 format = '([+$added ]($added_style))([-$deleted]($deleted_style))'
-added_style = 'dimmed fg:color_green'
-deleted_style = 'dimmed fg:color_red'
+added_style = 'fg:#b8bb26'
+deleted_style = 'fg:#ea6962'
 ignore_submodules = true
 disabled = false
 
@@ -161,12 +179,12 @@ utc_time_offset = "local"
 style = "dimmed fg:color_fg0"
 
 [cmd_duration]
-format = "[ took ](fg:color_fg0)[$duration]($style)"
-style = "fg:color_yellow"
+format = "[ took ](fg:color_muted)[$duration]($style)"
+style = "fg:color_blue"
 
 [character]
 disabled = false
-success_symbol = '[](bold fg:color_purple)' # Purple lead for neon feel
+success_symbol = '[](bold fg:color_fg0)'
 error_symbol = '[](bold fg:color_red)'
 vimcmd_symbol = '[](bold fg:color_green)'
 vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
@@ -199,8 +217,3 @@ format = " $version"
 
 [line_break]
 disabled = false
-
-[custom.home]
-when = "test $HOME = $PWD"
-format = " "
-style = "fg:color_purple"

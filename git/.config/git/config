@@ -4,7 +4,7 @@
 [user]
 	name = Dharmesh
 	email = dharmeshwr@gmail.com
-  signingkey = FEBFFB59DC8FA41D
+	signingkey = A4D7F16D6EDE3091
 
 [commit]
   gpgSign = true
@@ -18,6 +18,7 @@
     compression = 9
     whitespace = error
     preloadindex = true
+	pager = delta
 
 [status]
   branch = true
