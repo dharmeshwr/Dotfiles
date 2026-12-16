@@ -47,21 +47,47 @@ require("incline").setup({
     end,
 })
 
+-- Lockfiles the file/grep pickers skip (deps/build dirs are already skipped via .gitignore)
+local picker_exclude = {
+	"pnpm-lock.yaml",
+	"package-lock.json",
+	"yarn.lock",
+	"bun.lock",
+	"bun.lockb",
+}
+
 require("snacks").setup({
-	indent = { enabled = true },
+	bigfile = { enabled = true }, -- disable treesitter/LSP/etc. on huge files
+	indent = { enabled = true, animate = { enabled = false } },
 	scroll = { enabled = false },
 	picker = {
 		ui_select = true,
 		enabled = true,
+		-- No preview pane by default (press <A-p> inside a picker to show it)
+		layout = { preview = false },
 		sources = {
-			files = { hidden = true },
-			grep = { hidden = true },
+			-- Short rows (just paths) -> small window
+			files = {
+				hidden = true,
+				exclude = picker_exclude,
+				layout = { layout = { width = 0.5, height = 0.5 } },
+				matcher = {
+					frecency = true, -- files you open often/recently float to the top
+					sort_empty = true, -- apply that ordering before you type anything too
+				},
+			},
+			buffers = { layout = { layout = { width = 0.5, height = 0.5 } } },
+			grep = { hidden = true, exclude = picker_exclude },
 		},
 		layouts = {
-			default = { layout = { width = 0.9, height = 0.9 } },
+			-- Everything else (grep, diagnostics, LSP lists, git hunks): path + code per row,
+			-- 70% leaves room for the <A-p> preview. min_width lowered from snacks' 120.
+			default = { layout = { width = 0.7, height = 0.7, min_width = 80 } },
+			-- used instead of default when the terminal is < 120 columns wide
+			vertical = { layout = { width = 0.7, height = 0.7 } },
 		},
 	},
-	notifier = { enabled = true },
+	notifier = { enabled = false }, -- ui2 (options.lua) shows messages instead
 	statuscolumn = { enabled = true },
 	words = { enabled = true },
 })

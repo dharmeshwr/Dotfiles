@@ -8,6 +8,7 @@ vim.opt.encoding = "utf-8"                       -- Set internal encoding to UTF
 vim.opt.fileencoding = "utf-8"                   -- Set file encoding to UTF-8
 -- vim.o.cmdheight = 0                              -- Hide command line (0 = auto-hide in Neovim 0.9+)
 vim.opt.title = true                             -- Show filename in window title
+vim.opt.titlestring = "%t%( %M%) — %{fnamemodify(getcwd(), ':t')}" -- Short title: "file.tsx + — project"
 vim.o.completeopt = "menuone,noselect,noinsert"  -- Better completion menu behavior
 vim.o.conceallevel = 0                           -- Hide concealed text (useful for Markdown, LaTeX)
 vim.opt.concealcursor = ""                       -- Don't hide cursor line markup
@@ -56,10 +57,9 @@ vim.opt.breakindent = true            -- Preserve indentation when wrapping line
 vim.opt.formatoptions:append({ "r" }) -- Continue comments with asterisks when pressing Enter
 
 -- Fold
-vim.opt.foldmethod = "expr" -- manual/expr code folding
-vim.opt.foldlevel = 99      -- Start with all folds open
-vim.opt.foldenable = true   -- Enable folding
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldmethod = "indent" -- Fold by indentation (cheaper than treesitter foldexpr)
+vim.opt.foldlevel = 99        -- Start with all folds open
+vim.opt.foldenable = true     -- Enable folding
 
 -- Search Settings
 vim.opt.hlsearch = true                                                   -- Highlight all search matches

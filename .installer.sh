@@ -96,14 +96,11 @@ paru -S --noconfirm nodejs npm pnpm code mongodb-compass obsidian
 if confirm "Do you want to install and configure zsh?"; then
   echo "🐚 Setting up zsh..."
   paru -S --noconfirm zsh
-  sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
-
-  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
-  git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-
-  paru -S --noconfirm zoxide eza
+  # plugins are cloned automatically on first shell start (see zsh/.config/zsh/plugins.zsh)
+  paru -S --noconfirm zoxide eza fzf stow
   curl -sS https://starship.rs/install.sh | sh
-  cp ~/dotfiles/.zshrc ~
+  # links ~/.zshrc and ~/.config/zsh/ back into the repo
+  stow -d ~/dotfiles -t ~ zsh
 fi
 
 # Install theme-related packages

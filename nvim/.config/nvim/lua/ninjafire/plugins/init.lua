@@ -14,13 +14,12 @@ vim.pack.add({
 	{ src = gh("nvim-mini/mini.move") },
 	{ src = gh("nvim-mini/mini.ai") },
 	{ src = gh("nvim-mini/mini.pairs") },
+	{ src = gh("windwp/nvim-ts-autotag") },
 	{ src = gh("stevearc/oil.nvim") },
 	{ src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
 	{ src = gh("stevearc/conform.nvim") },
 	{ src = gh("lewis6991/gitsigns.nvim") },
-	{ src = gh("nvim-mini/mini.diff") },
-	{ src = gh("esmuellert/codediff.nvim") },
-  { src = gh("Aejkatappaja/cendre") },
+	{ src = gh("Aejkatappaja/cendre") },
 
 	-- LSP
 	{ src = gh("neovim/nvim-lspconfig") }, -- server configs used by vim.lsp.enable()
@@ -28,6 +27,11 @@ vim.pack.add({
 	{ src = gh("WhoIsSethDaniel/mason-tool-installer.nvim") },
 	{ src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") }, -- tagged release ships the prebuilt fuzzy matcher
 })
+
+-- Lazy: installed but kept off 'runtimepath'; the :CodeDiff stub :packadds it on first use.
+vim.pack.add({
+	{ src = gh("esmuellert/codediff.nvim") },
+}, { load = function() end })
 
 require("ninjafire.plugins.keymaps")
 require("ninjafire.plugins.ui")

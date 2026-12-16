@@ -142,7 +142,6 @@ map({
 	},
 	{ ";e", Snacks.picker.diagnostics, desc = "Diagnostics" },
 	{ ";c", Snacks.picker.lsp_incoming_calls, desc = "LSP incoming calls" },
-	{ ";n", Snacks.picker.notifications, desc = "Notifications" },
 	{
 		";h",
 		Snacks.picker.git_diff,
